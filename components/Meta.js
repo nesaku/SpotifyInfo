@@ -9,7 +9,7 @@ const Meta = (props) => {
       <title>{title}</title>
       <meta
         name="description"
-        content="SpotifyInfo - Get Info On A Spotify Track"
+        content="SpotifyInfo - Get Info On Any Spotify Track"
       />
       <link
         rel="apple-touch-icon"
@@ -35,7 +35,7 @@ const Meta = (props) => {
       <meta property="og:title" content="SpotifyInfo" />
       <meta
         property="og:description"
-        content="SpotifyInfo - Get Info On A Spotify Track"
+        content="SpotifyInfo - Get Info On Any Spotify Track"
       />
       <meta property="og:site_name" content="SpotifyInfo" />
       <meta

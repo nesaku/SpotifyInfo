@@ -46,7 +46,7 @@ export default function AlbumResultData({ data }) {
           />
         </div>
         <div className="px-2 lg:px-8 py-8 max-w-6xl">
-          <p className="capitalize text-sm pb-1 text-center lg:text-start">
+          <p className="capitalize text-sm pb-1 text-center lg:text-start text-green-700 font-bold">
             album
           </p>
           <h1 className="text-5xl lg:text-7xl font-bold text-center lg:text-start py-8">

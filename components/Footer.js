@@ -2,8 +2,8 @@ import Link from "next/link";
 import React from "react";
 
 const Footer = () => {
-  const version = "v6.0.1";
-  const versionSlug = "601---jul-7-2026";
+  const version = "v6.1.0";
+  const versionSlug = "610---aug-15-2026";
 
   console.log(`%c${version && version}`, `color:green`);
 

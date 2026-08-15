@@ -4,7 +4,7 @@
 <h1 align="center">SpotifyInfo</h1>
 <div align="center">
 
-SpotifyInfo - Get Info On A Spotify Track
+SpotifyInfo - Get Info On Any Spotify Track
 
 [GitHub](https://github.com/nesaku/SpotifyInfo) | [Codeberg](https://codeberg.org/nesaku/SpotifyInfo)
 

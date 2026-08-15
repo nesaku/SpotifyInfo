@@ -46,13 +46,15 @@ export default function PlaylistResultData({ data }) {
           />
         </div>
         <div className="px-2 lg:px-8 py-8">
-          <p className="capitalize text-sm pb-1 text-center lg:text-start">
+          <p className="capitalize text-sm pb-1 text-center lg:text-start text-green-700 font-bold">
             playlist
           </p>
           <h1 className="text-5xl lg:text-6xl font-bold text-center lg:text-start py-8">
             {data.title}
           </h1>
-          <p className="pl-1 text-center">{data.track_count} Songs</p>
+          <p className="pl-1 text-center lg:text-start">
+            {data.track_count} Songs
+          </p>
           <a
             rel="noreferrer noopener"
             target="_blank"
