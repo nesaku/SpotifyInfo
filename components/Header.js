@@ -4,6 +4,12 @@ import React from "react";
 const Header = () => {
   return (
     <header className="p-4 dark:bg-green-700 dark:text-green-100 border-b-2 dark:border-b-0 border-green-300">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-white focus:px-4 focus:py-2 focus:text-gray-900 focus:shadow-lg"
+      >
+        Skip to main content
+      </a>
       <div className="container flex justify-between items-center h-16 mx-auto">
         <Link
           href={"/"}

@@ -105,7 +105,11 @@ const ResultData = ({ trackData }) => {
           <div id="audioPreview" className="mb-6">
             <h2 className="font-bold text-2xl mb-6 underline">Preview</h2>
             {trackData.audio_preview_url ? (
-              <audio controls ref={audioRef}>
+              <audio
+                controls
+                ref={audioRef}
+                aria-label={`Preview for ${trackData.title}`}
+              >
                 <source src={trackData.audio_preview_url} type="audio/mpeg" />
                 Your browser does not support the audio element.
               </audio>

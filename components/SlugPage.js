@@ -4,7 +4,10 @@ import Loader from "@/components/Loader";
 export default function SlugPage({ type, isLoading, error, children }) {
   if (error)
     return (
-      <div className="flex flex-col justify-center max-w-2xl text-center mx-auto h-[74vh]">
+      <div
+        className="flex flex-col justify-center max-w-2xl text-center mx-auto h-[74vh]"
+        role="alert"
+      >
         <h1 className="text-red-600 font-bold text-5xl uppercase">
           Error - {type} Not Found
         </h1>

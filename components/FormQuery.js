@@ -63,29 +63,34 @@ const FormQuery = () => {
 
         <form onSubmit={handleSubmit}>
           <div className="flex flex-col items-center justify-center text-center">
-            <label className="flex flex-col">
-              <h3 className="text-xl md:text-2xl text-black dark:text-gray-200 font-semibold mb-2">
+            <label htmlFor="spotify-query" className="flex flex-col">
+              <span className="text-xl md:text-2xl text-black dark:text-gray-200 font-semibold mb-2">
                 Enter A Spotify URL/URI: &nbsp;
-              </h3>
+              </span>
               <input
+                id="spotify-query"
                 className="rounded-md mx-10 py-3 px-5 text-left text-black text-sm  bg-slate-200 border-4 border-green-600 focus:outline-none focus:ring-4 focus:ring-green-300"
                 value={inputValue}
                 onChange={(e) => setInputValue(e.target.value)}
                 type="text" // Also accept URIs
                 name="search"
-                aria-label="Search"
+                aria-describedby={validQuery ? undefined : "inputError"}
+                aria-invalid={!validQuery}
                 placeholder="https://open.spotify.com/track/3CRDbSIZ4r5MsZ0YwxuEkn"
                 required
               />
             </label>
             {validQuery === false && (
-              <div id="inputError">
+              <div id="inputError" role="alert">
                 <p className="text-sm my-4 max-w-lg text-red-600/80 break-words">
                   Please make sure your URL/URI matches the correct format.
                 </p>
               </div>
             )}
-            <button className="font-semibold text-md text-white bg-green-500 ring ring-green-600 ring-offset-2 ring-offset-green-100 my-6 py-4 px-10 rounded-xl shadow-lg shadow-green-500 hover:shadow-xl hover:bg-green-600 transition duration-300 delay-40 hover:delay-40">
+            <button
+              type="submit"
+              className="font-semibold text-md text-white bg-green-500 ring ring-green-600 ring-offset-2 ring-offset-green-100 my-6 py-4 px-10 rounded-xl shadow-lg shadow-green-500 hover:shadow-xl hover:bg-green-600 transition duration-300 delay-40 hover:delay-40"
+            >
               Submit
             </button>
           </div>

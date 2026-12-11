@@ -24,12 +24,13 @@ const ContactForm = () => {
           </div>
           <div>
             <label
-              name="email"
+              htmlFor="contact-email"
               className="block mb-2 text-md font-medium text-gray-900 text-center dark:text-gray-300"
             >
               Your email
             </label>
             <input
+              id="contact-email"
               type="email"
               name="email"
               className="shadow-sm bg-gray-50 border border-gray-300 text-gray-900 text-center text-md rounded-lg focus:ring-green-500 focus:ring-2 focus:focus:outline-none block w-full p-2.5 dark:backdrop-blur-sm dark:bg-white/10 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-green-500 darkdark:shadow-sm-light"
@@ -38,12 +39,13 @@ const ContactForm = () => {
           </div>
           <div>
             <label
-              name="subject"
+              htmlFor="contact-subject"
               className="block mb-2 text-md font-medium text-gray-900 text-center dark:text-gray-300"
             >
               Subject
             </label>
             <input
+              id="contact-subject"
               type="text"
               name="subject"
               className="block p-3 w-full text-md text-gray-900 text-center bg-gray-50 rounded-lg border border-gray-300 shadow-sm focus:ring-green-500 focus:ring-2 focus:focus:outline-none dark:backdrop-blur-sm dark:bg-white/10 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-green-500 darkdark:shadow-sm-light"
@@ -51,12 +53,13 @@ const ContactForm = () => {
           </div>
           <div className="sm:col-span-2">
             <label
-              name="message"
+              htmlFor="contact-message"
               className="block mb-2 text-md font-medium text-gray-900 text-center dark:text-gray-300"
             >
               Your message
             </label>
             <textarea
+              id="contact-message"
               name="message"
               rows="6"
               className="block p-2.5 w-full text-md text-gray-900 text-center bg-gray-50 rounded-lg shadow-sm border border-gray-300 focus:ring-green-500 focus:ring-2 focus:focus:outline-none dark:backdrop-blur-sm dark:bg-white/10 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-green-500 dark:focus:border-green-500"

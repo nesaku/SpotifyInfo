@@ -80,8 +80,9 @@ export default function PlaylistResultData({ data }) {
       </div>
 
       {/* Track list */}
-      {data.tracks.map((track) => (
-        <div
+      <ol aria-label={`${data.title} tracks`}>
+        {data.tracks.map((track) => (
+        <li
           key={track.id}
           className={`flex flex-row mx-auto w-[95%] items-center justify-evenly text-center p-3 lg:px-8
             ${
@@ -96,38 +97,28 @@ export default function PlaylistResultData({ data }) {
             {track.position}
           </div>
 
-          {/* <div className="flex-grow max-w-20 lg:max-w-36 px-1">
-            <button onClick={() => playTrack(track)}>
-              <div className="relative group pt-1">
-                <img
-                    src={wsrvURL(data.cover_art)}
-                  alt={track.title}
-                  loading="lazy"
-                  className={`w-20 h-auto rounded-lg shadow-sm transition-opacity duration-200
-                    ${currentAudio?.title === track.title ? "opacity-40" : "group-hover:opacity-50"}`}
-                />
-                {currentAudio?.title === track.title ? (
-                  <svg
-                    viewBox="0 0 104 120"
-                    fill="currentColor"
-                    className="animate-pulse absolute top-[60%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-16 h-16 text-white"
-                  >
-                    <path d="M4,32c-2.208,0-4,1.788-4,4v24c0,2.212,1.792,4,4,4s4-1.788,4-4V36C8,33.788,6.208,32,4,32z" />
-                    <path d="M28,12c-2.208,0-4,1.788-4,4v64c0,2.212,1.792,4,4,4s4-1.788,4-4V16C32,13.788,30.208,12,28,12z" />
-                    <path d="M76,16c-2.208,0-4,1.788-4,4v56c0,2.212,1.792,4,4,4s4-1.788,4-4V20C80,17.788,78.208,16,76,16z" />
-                  </svg>
-                ) : (
-                  <svg
-                    viewBox="0 0 8 8"
-                    fill="currentColor"
-                    className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-12 h-12 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-200"
-                  >
-                    <path d="M4 0C1.79 0 0 1.79 0 4s1.79 4 4 4 4-1.79 4-4-1.79-4-4-4zM3 2l3 2-3 2V2z" />
-                  </svg>
-                )}
-              </div>
+          <div className="flex-grow max-w-20 lg:max-w-36 px-1">
+            <button
+              type="button"
+              onClick={() => playTrack(track)}
+              disabled={!track.audio_preview_url}
+              aria-label={
+                track.audio_preview_url
+                  ? `Play ${track.title} preview`
+                  : `${track.title} preview unavailable`
+              }
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full text-green-700 disabled:cursor-not-allowed disabled:text-gray-500 dark:text-green-400"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                className="h-6 w-6"
+                aria-hidden="true"
+              >
+                <path d="M8 5v14l11-7z" />
+              </svg>
             </button>
-          </div> */}
+          </div>
 
           <div className="flex-grow max-w-28 lg:max-w-36 px-1 overflow-hidden">
             <Link
@@ -142,8 +133,9 @@ export default function PlaylistResultData({ data }) {
           <div className="flex-grow max-w-20 lg:max-w-36 px-1">
             {convertDuration(track.duration_ms)}
           </div>
-        </div>
-      ))}
+        </li>
+        ))}
+      </ol>
 
       {/* Sticky player */}
       {currentAudio?.audioURL && (
@@ -151,7 +143,15 @@ export default function PlaylistResultData({ data }) {
           className={`flex justify-center rounded-t-[60px] py-6 w-full bg-gray-800 text-white p-4 fixed bottom-0 transition-all duration-300
           ${isBottom ? "translate-y-full" : ""}`}
         >
-          <audio controls ref={audioRef} className="lg:w-96">
+          <p className="sr-only" role="status" aria-live="polite">
+            Now playing {currentAudio.title}
+          </p>
+          <audio
+            controls
+            ref={audioRef}
+            className="lg:w-96"
+            aria-label={`Preview for ${currentAudio.title}`}
+          >
             <source src={currentAudio.audioURL} type="audio/mpeg" />
           </audio>
         </div>
